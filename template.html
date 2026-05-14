@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Система аккаунтов | Промокод для админ-панели</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1120 0%, #111827 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .ip-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .ip-label {
+            font-weight: 500;
+            background: #1e293b;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        .ip-value {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #60a5fa;
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            background: #0f172a;
+            border-radius: 2rem;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+            border-left: 3px solid #3b82f6;
+        }
+
+        /* grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid #2d3a5e;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .card:hover {
+            border-color: #4f7092;
+            background: rgba(25, 35, 55, 0.9);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            border-left: 5px solid #3b82f6;
+            padding-left: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            margin-bottom: 1rem;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 1rem;
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59,130,246,0.3);
+        }
+
+        button {
+            background: #2563eb;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: scale(0.98);
+        }
+
+        .promo-area {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border: 1px solid #3b82f6;
+        }
+
+        .promo-input {
+            flex: 2;
+            margin-bottom: 0;
+            background: #020617;
+        }
+
+        .promo-btn {
+            flex: 1;
+            background: #6b21a5;
+        }
+        .promo-btn:hover {
+            background: #581c87;
+        }
+
+        .admin-section {
+            background: #0a0f1c;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            margin-top: 0.5rem;
+            border: 2px solid #f97316;
+            transition: 0.3s;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .logs-table {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        th, td {
+            padding: 0.7rem 0.5rem;
+            text-align: left;
+            border-bottom: 1px solid #2d3a5e;
+        }
+
+        th {
+            color: #94a3b8;
+            font-weight: 600;
+            background: #111827;
+        }
+
+        tr:hover {
+            background: #1e293b;
+        }
+
+        .msg {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            padding: 0.3rem 0;
+        }
+
+        .error {
+            color: #f87171;
+        }
+        .success {
+            color: #4ade80;
+        }
+
+        .refresh-log-btn {
+            background: #334155;
+            width: auto;
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        hr {
+            border-color: #2d3a5e;
+            margin: 0.5rem 0;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .small-note {
+            font-size: 0.7rem;
+            color: #6c86a3;
+            margin-top: 0.5rem;
+        }
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .card-title {
+                font-size: 1.2rem;
+            }
+            th, td {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Панель с IP пользователя -->
+    <div class="ip-panel">
+        <div class="ip-label">🌐 ВАШ IP-АДРЕС</div>
+        <div class="ip-value" id="userIpDisplay">Загрузка...</div>
+        <div class="badge">🔒 Безопасное подключение</div>
+    </div>
+
+    <!-- Две основные карточки: регистрация + вход -->
+    <div class="dashboard">
+        <div class="card">
+            <div class="card-title">📝 Создать аккаунт</div>
+            <input type="text" id="regUsername" placeholder="Логин" autocomplete="off">
+            <input type="password" id="regPassword" placeholder="Пароль">
+            <button id="registerBtn">Зарегистрироваться</button>
+            <div id="regMessage" class="msg"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🔑 Вход в аккаунт</div>
+            <input type="text" id="loginUsername" placeholder="Логин" autocomplete="off">
+            <input type="password" id="loginPassword" placeholder="Пароль">
+            <button id="loginBtn">Войти</button>
+            <div id="loginMessage" class="msg"></div>
+        </div>
+    </div>
+
+    <!-- Промокод зона -->
+    <div class="promo-area">
+        <input type="text" id="promoCode" class="promo-input" placeholder="Введите промокод...">
+        <button id="activatePromoBtn" class="promo-btn">✨ Активировать</button>
+    </div>
+
+    <!-- Админ-панель (скрыта по умолчанию) -->
+    <div id="adminPanel" style="display: none;">
+        <div class="admin-section">
+            <div class="admin-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 1.7rem;">🛡️</span>
+                    <h2 style="color:#f97316;">Панель администратора</h2>
+                </div>
+                <button id="refreshLogsBtn" class="refresh-log-btn">⟳ Обновить логи</button>
+            </div>
+            <p style="margin-bottom: 0.5rem; font-size: 0.85rem;">📋 Полная история событий (посещения, входы, регистрации)</p>
+            <div class="logs-table">
+                <table id="logsTable">
+                    <thead>
+                        <tr><th>Время</th><th>Событие</th><th>IP-адрес</th></tr>
+                    </thead>
+                    <tbody id="logsBody">
+                        <tr><td colspan="3" style="text-align:center;">Логи загрузятся...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="small-note">* Админ-панель активна после ввода промокода "neverlose". Логи хранятся локально в браузере.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ------ Инициализация хранилищ (localStorage) ------
+    function initStorage() {
+        if (!localStorage.getItem("users")) {
+            // структура: массив объектов {username, password}
+            localStorage.setItem("users", JSON.stringify([]));
+        }
+        if (!localStorage.getItem("systemLogs")) {
+            localStorage.setItem("systemLogs", JSON.stringify([]));
+        }
+    }
+
+    // Получить массив пользователей
+    function getUsers() {
+        return JSON.parse(localStorage.getItem("users")) || [];
+    }
+
+    // Сохранить пользователей
+    function saveUsers(users) {
+        localStorage.setItem("users", JSON.stringify(users));
+    }
+
+    // Получить логи
+    function getLogs() {
+        return JSON.parse(localStorage.getItem("systemLogs")) || [];
+    }
+
+    // Сохранить логи
+    function saveLogs(logs) {
+        localStorage.setItem("systemLogs", JSON.stringify(logs));
+    }
+
+    // Функция добавления записи в лог (action, ip)
+    function addLogEntry(action, ipAddress) {
+        const logs = getLogs();
+        const timestamp = new Date().toLocaleString("ru-RU", { hour12: false });
+        logs.unshift({   // новые логи сверху
+            time: timestamp,
+            action: action,
+            ip: ipAddress || "неизвестный IP"
+        });
+        // Ограничим количество логов (последние 200, чтобы не перегружать)
+        if (logs.length > 200) logs.pop();
+        saveLogs(logs);
+
+        // Если админ-панель открыта в данный момент, обновим таблицу
+        const adminPanel = document.getElementById("adminPanel");
+        if (adminPanel && adminPanel.style.display === "block") {
+            renderLogsTable();
+        }
+    }
+
+    // отрисовка таблицы логов
+    function renderLogsTable() {
+        const logs = getLogs();
+        const tbody = document.getElementById("logsBody");
+        if (!tbody) return;
+        if (logs.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">📭 Логов пока нет</td></tr>';
+            return;
+        }
+        let html = "";
+        for (let log of logs) {
+            html += `<tr>
+                        <td style="white-space: nowrap;">${escapeHtml(log.time)}</td>
+                        <td>${escapeHtml(log.action)}</td>
+                        <td style="font-family: monospace;">${escapeHtml(log.ip)}</td>
+                     </tr>`;
+        }
+        tbody.innerHTML = html;
+    }
+
+    // вспомогательный esc
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // ------ Получение реального IP через ipify (плюс запись лога о посещении) ------
+    let currentUserIp = "Не определен";
+    function fetchUserIp() {
+        return fetch('https://api.ipify.org?format=json')
+            .then(response => response.json())
+            .then(data => {
+                if (data.ip) {
+                    currentUserIp = data.ip;
+                    document.getElementById("userIpDisplay").innerText = currentUserIp;
+                    // Добавляем лог посещения сайта (при первой загрузке)
+                    addLogEntry("🌐 Посещение сайта", currentUserIp);
+                } else {
+                    currentUserIp = "0.0.0.0";
+                    document.getElementById("userIpDisplay").innerText = "Не удалось получить";
+                }
+            })
+            .catch(err => {
+                console.warn("Ошибка получения IP:", err);
+                currentUserIp = "Локальный (ошибка)";
+                document.getElementById("userIpDisplay").innerText = "IP не определён";
+                addLogEntry("🌐 Посещение сайта (ошибка IP)", "неизвестен");
+            });
+    }
+
+    // проверка на наличие аккаунта
+    function isUsernameExists(username) {
+        const users = getUsers();
+        return users.some(u => u.username === username);
+    }
+
+    // регистрация
+    function registerUser(username, password, userIp) {
+        if (!username || !password) {
+            return { success: false, msg: "Заполните логин и пароль" };
+        }
+        if (username.length < 3) {
+            return { success: false, msg: "Логин не менее 3 символов" };
+        }
+        if (isUsernameExists(username)) {
+            return { success: false, msg: "Пользователь уже существует" };
+        }
+        const users = getUsers();
+        users.push({ username: username, password: password });
+        saveUsers(users);
+        // лог о регистрации
+        addLogEntry(`📝 Регистрация нового аккаунта: "${username}"`, userIp);
+        return { success: true, msg: "Аккаунт создан! Теперь войдите." };
+    }
+
+    // логин
+    function loginUser(username, password, userIp) {
+        if (!username || !password) return { success: false, msg: "Введите логин и пароль" };
+        const users = getUsers();
+        const found = users.find(u => u.username === username && u.password === password);
+        if (found) {
+            addLogEntry(`🔐 Успешный вход в аккаунт: "${username}"`, userIp);
+            return { success: true, msg: `Добро пожаловать, ${username}!` };
+        } else {
+            addLogEntry(`❌ Неудачная попытка входа: "${username}" (неверные данные)`, userIp);
+            return { success: false, msg: "Неверный логин или пароль" };
+        }
+    }
+
+    // ------ Админ панель + промокод ------
+    let adminActive = false;
+
+    function showAdminMenu() {
+        const panel = document.getElementById("adminPanel");
+        if (panel) {
+            panel.style.display = "block";
+            renderLogsTable();   // отобразить актуальные логи
+            adminActive = true;
+        }
+    }
+
+    function hideAdminMenu() {
+        const panel = document.getElementById("adminPanel");
+        if (panel) panel.style.display = "none";
+        adminActive = false;
+    }
+
+    // Обработка промокода
+    function applyPromoCode(code, userIpForLog) {
+        if (code === "neverlose") {
+            if (!adminActive) {
+                showAdminMenu();
+                // добавим в лог событие активации админки (опционально, чтобы видно было)
+                addLogEntry("⭐ Активирована админ-панель (промокод neverlose)", userIpForLog);
+                const msgDiv = document.getElementById("promoMsg");
+                if (msgDiv) msgDiv.innerText = "✅ Админ-меню открыто! Теперь доступны логи.";
+                setTimeout(() => {
+                    if (msgDiv) msgDiv.innerText = "";
+                }, 3000);
+            } else {
+                // уже открыта - просто обновим логи
+                renderLogsTable();
+                const msgDiv = document.getElementById("promoMsg");
+                if (msgDiv) msgDiv.innerText = "ℹ️ Админ-панель уже активна. Логи обновлены.";
+                setTimeout(() => {
+                    if (msgDiv) msgDiv.innerText = "";
+                }, 2000);
+            }
+        } else {
+            // неправильный промокод
+            const msgDiv = document.getElementById("promoMsg");
+            if (msgDiv) {
+                msgDiv.innerText = "❌ Неверный промокод! Доступ запрещён.";
+                msgDiv.style.color = "#f87171";
+                setTimeout(() => {
+                    if (msgDiv) msgDiv.innerText = "";
+                }, 2500);
+            }
+            addLogEntry(`⚠️ Ввод неверного промокода: "${code}"`, userIpForLog);
+        }
+    }
+
+    // ------ Обновление отображения при смене логов (перерисовка) ------
+    function refreshAdminLogsIfVisible() {
+        if (adminActive) {
+            renderLogsTable();
+        }
+    }
+
+    // события интерфейса
+    document.addEventListener("DOMContentLoaded", async () => {
+        initStorage();
+
+        // Получаем IP и пишем лог посещения (выполняется асинхронно)
+        await fetchUserIp();   // дожидаемся получения IP, после этого IP отобразится и лог посещения добавлен
+
+        // ссылки на элементы
+        const regBtn = document.getElementById("registerBtn");
+        const loginBtn = document.getElementById("loginBtn");
+        const promoBtn = document.getElementById("activatePromoBtn");
+        const refreshLogsBtn = document.getElementById("refreshLogsBtn");
+
+        // регистрация
+        regBtn.addEventListener("click", () => {
+            const username = document.getElementById("regUsername").value.trim();
+            const password = document.getElementById("regPassword").value.trim();
+            const result = registerUser(username, password, currentUserIp);
+            const msgDiv = document.getElementById("regMessage");
+            msgDiv.innerText = result.msg;
+            msgDiv.className = result.success ? "msg success" : "msg error";
+            if (result.success) {
+                document.getElementById("regUsername").value = "";
+                document.getElementById("regPassword").value = "";
+                // обновляем админ-панель если открыта
+                refreshAdminLogsIfVisible();
+            } else {
+                setTimeout(() => { msgDiv.innerText = ""; }, 2500);
+            }
+        });
+
+        // вход
+        loginBtn.addEventListener("click", () => {
+            const username = document.getElementById("loginUsername").value.trim();
+            const password = document.getElementById("loginPassword").value.trim();
+            const result = loginUser(username, password, currentUserIp);
+            const msgDiv = document.getElementById("loginMessage");
+            msgDiv.innerText = result.msg;
+            msgDiv.className = result.success ? "msg success" : "msg error";
+            if (result.success) {
+                document.getElementById("loginUsername").value = "";
+                document.getElementById("loginPassword").value = "";
+                refreshAdminLogsIfVisible();
+            } else {
+                setTimeout(() => { msgDiv.innerText = ""; }, 2500);
+            }
+        });
+
+        // обработка промокода
+        promoBtn.addEventListener("click", () => {
+            const code = document.getElementById("promoCode").value.trim();
+            applyPromoCode(code, currentUserIp);
+        });
+        // дополнительный энтер в поле промокода
+        const promoInput = document.getElementById("promoCode");
+        promoInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                applyPromoCode(promoInput.value.trim(), currentUserIp);
+            }
+        });
+
+        // кнопка обновления логов в админке
+        if (refreshLogsBtn) {
+            refreshLogsBtn.addEventListener("click", () => {
+                if (adminActive) {
+                    renderLogsTable();
+                    // также можно добавить уведомление
+                    const tempMsg = document.createElement("div");
+                    tempMsg.innerText = "Логи обновлены";
+                    tempMsg.style.fontSize = "0.75rem";
+                    tempMsg.style.color = "#86efac";
+                    refreshLogsBtn.parentElement.appendChild(tempMsg);
+                    setTimeout(() => tempMsg.remove(), 1500);
+                } else {
+                    alert("Админ-панель не активна. Введите промокод 'neverlose'");
+                }
+            });
+        }
+
+        // проверка при загрузке: если случайно админка была ранее активна (не храним состояние сессии), то не показываем
+        // гарантированно панель скрыта при старте
+        hideAdminMenu();
+
+        // Добавляем вспомогательный блок для сообщений промокода (можно маленький)
+        const promoArea = document.querySelector(".promo-area");
+        const promoMsgDiv = document.createElement("div");
+        promoMsgDiv.id = "promoMsg";
+        promoMsgDiv.className = "msg";
+        promoMsgDiv.style.marginTop = "8px";
+        promoArea.appendChild(promoMsgDiv);
+
+        // Инициализируем отображение логов, но панель скрыта, но первый рендер для будущего
+        // необходимо, чтобы при открытии таблица сразу заполнилась
+        renderLogsTable();
+
+        // Дополнительно: если кто-то захочет увидеть лог о том, что кто-то зашёл — уже есть посещение сайта,
+        // которое добавилось при fetchUserIp. Отлично.
+        // Также добавим лог, если пользователь просто обновил страницу? уже есть повторное посещение? 
+        // Но поскольку fetchUserIp срабатывает при каждой перезагрузке и добавляет "посещение сайта" — это полностью соответствует "логи тех кто зашел".
+        // Для чистоты добавим дополнительную запись при ручном обновлении? Дублировать не будем, т.к. сам факт загрузки страницы уже фиксируется.
+    });
+
+    // Перехват закрытия или ухода — не требуется, данные сохраняются.
+    // Также если пользователь заходит второй раз, появится новый лог о посещении (каждый визит)
+    // Это соответствует требованию "логи тех кто зашел".
+    // Администратор видит полную хронологию.
+    // Теперь функция создания аккаунтов работает, промокод neverlose активирует админ меню.
+    // IP отображается сверху, логи хранят IP каждого события.
+</script>
+</body>
+</html>
